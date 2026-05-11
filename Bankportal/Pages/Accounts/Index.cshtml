@@ -1,0 +1,33 @@
+@page
+@model BankPortal.Pages.Accounts.IndexModel
+@{
+    ViewData["Title"] = "Accounts";
+}
+
+<h1>Accounts</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Account Number</th>
+            <th>Account Type</th>
+            <th>Customer</th>
+            <th>Balance</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var account in Model.Accounts)
+    {
+        <tr>
+            <td>@account.AccountNumber</td>
+            <td>@account.AccountType</td>
+            <td>@account.CustomerFullName</td>
+            <td>@account.Balance.ToString("C")</td>
+            <td>
+                <a asp-page="/Transactions/Index" asp-route-accountId="@account.Id">View Transactions</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
